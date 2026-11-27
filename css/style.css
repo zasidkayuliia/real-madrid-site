@@ -145,3 +145,179 @@ p  { font-size: 16px; line-height: 1.5; margin: 0 0 var(--sp-2); }
 .menu a:hover {
   color: var(--yellow);
 }
+
+.nav-toggle,
+.burger {
+  display: none;
+}
+
+.hero {
+  padding: var(--sp-5) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.6);
+  z-index: 1;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-4);
+}
+
+.hero__img-main {
+  flex: 2 1 560px;
+  min-width: 0;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--sp-1);
+}
+
+.hero__content {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero__img-stadium {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: var(--sp-1);
+  margin-bottom: var(--sp-2);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero__title {
+  animation: fade-up .3s ease-out both;
+}
+
+.hero__text {
+  animation: fade-up .3s ease-out .06s both;
+}
+
+.hero__btn {
+  animation: fade-up .3s ease-out .12s both;
+}
+
+@media (max-width: 1200px) {
+  .hero__inner { gap: var(--sp-3); }
+  .hero__img-main { flex: 1 1 55%; }
+  .hero__content { flex: 1 1 45%; }
+  .hero__title { font-size: 28px; }
+}
+
+@media (max-width: 900px) {
+  .header__inner { min-height: 72px; gap: 12px; }
+  .logo__text { font-size: 14px; }
+  .logo__img { width: 36px; }
+
+  .burger {
+    display: block;
+    position: relative;
+    width: var(--sp-3);
+    height: 18px;
+    cursor: pointer;
+    margin-left: auto;
+  }
+
+  .nav-toggle:focus-visible + .burger {
+    outline: 3px solid var(--yellow);
+    outline-offset: 6px;
+    border-radius: 3px;
+  }
+
+  .burger span,
+  .burger span::before,
+  .burger span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: var(--sp-3);
+    height: 2px;
+    background: var(--yellow);
+    border-radius: 2px;
+    transition: transform .25s ease, background .25s ease, top .25s ease;
+  }
+
+  .burger span { top: 8px; }
+  .burger span::before { top: -7px; }
+  .burger span::after { top: 7px; }
+
+  .nav {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--brand-dark);
+    box-shadow: 0 16px 30px rgba(27, 36, 48, .3);
+    visibility: hidden;
+    transform: translateY(-130%);
+    transition: transform .3s ease, visibility .3s ease;
+    z-index: 100;
+  }
+
+  .menu {
+    flex-direction: column;
+    gap: 0;
+    padding: var(--sp-2) var(--sp-3) var(--sp-3);
+  }
+
+  .menu a {
+    display: block;
+    padding: 14px 0;
+    font-size: 18px;
+  }
+
+  .nav-toggle:checked ~ .nav { visibility: visible; transform: translateY(0); }
+  .nav-toggle:checked ~ .burger span { background: transparent; }
+  .nav-toggle:checked ~ .burger span::before { top: 0; transform: rotate(45deg); }
+  .nav-toggle:checked ~ .burger span::after { top: 0; transform: rotate(-45deg); }
+
+  .hero__inner { flex-direction: column; align-items: stretch; gap: var(--sp-4); }
+  .hero__img-main, .hero__content { flex: 1 1 auto; width: 100%; }
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 28px; }
+  h2 { font-size: 24px; }
+  h3 { font-size: 18px; }
+  p  { font-size: 16px; }
+
+  .container { padding: 0 var(--sp-2); }
+
+  .hero { padding: var(--sp-4) 0; }
+
+  .btn { display: flex; width: 100%; text-align: center; }
+
+  .menu { gap: var(--sp-2); }
+  .menu a { font-size: 14px; }
+}
