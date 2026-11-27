@@ -228,11 +228,164 @@ p  { font-size: 16px; line-height: 1.5; margin: 0 0 var(--sp-2); }
   animation: fade-up .3s ease-out .12s both;
 }
 
+.match-center {
+  padding: var(--sp-5) 0;
+  background: var(--brand-dark);
+  color: var(--white);
+}
+
+.match-center__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 56px;
+}
+
+.match-center__matches { flex: 1 1 500px; }
+
+.matches {
+  display: flex;
+  gap: var(--sp-4);
+  width: 100%;
+}
+
+.match {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.match__teams {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-1);
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+.match__team-logo {
+  flex: 1 1 auto;
+  max-width: 90px;
+  height: auto;
+  max-height: 155px;
+  object-fit: contain;
+}
+
+.match__tournament-logo {
+  flex: 0 1 auto;
+  max-width: 50px;
+  max-height: 40px;
+  height: auto;
+  object-fit: contain;
+}
+
+.match__info {
+  margin-top: var(--sp-5);
+  padding: 18px 28px;
+  background: var(--white);
+  border-radius: var(--sp-1);
+  color: var(--brand-dark);
+  width: 100%;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.match__tournament-name { font-size: 32px; }
+
+.match__date,
+.match__place {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin: 0 0 var(--sp-1);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.match__icon {
+  display: flex;
+  justify-content: center;
+  width: 23px;
+}
+
+.match__icon--calendar { width: 23px; height: 26px; }
+.match__icon--location { width: 21px; height: 30px; }
+
+.table-widget {
+  flex: 0 0 340px;
+  background: var(--white);
+  border-radius: var(--sp-1);
+  padding: var(--sp-3);
+  color: var(--brand-dark);
+}
+
+.table-widget__title {
+  margin: 0 0 var(--sp-2);
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.table-widget__img { width: 100%; }
+
+.promo {
+  position: relative;
+  margin-top: 64px;
+  background-image: url("../img/stadium-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.promo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 33, 77, 0.75);
+}
+
+.promo__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.promo__title {
+  font-size: 36px;
+  font-weight: 800;
+  margin: 0 0 var(--sp-2);
+  color: var(--white);
+}
+
+.promo__text {
+  font-size: 18px;
+  margin: 0 0 var(--sp-4);
+  max-width: 600px;
+  color: var(--white);
+}
+
+.promo .btn {
+  width: auto;
+  padding: 14px 40px;
+  font-size: 18px;
+}
+
 @media (max-width: 1200px) {
   .hero__inner { gap: var(--sp-3); }
   .hero__img-main { flex: 1 1 55%; }
   .hero__content { flex: 1 1 45%; }
   .hero__title { font-size: 28px; }
+
+  .match-center__inner { gap: var(--sp-4); }
+  .match__team-logo { max-width: 75px; }
+  .match__tournament-name { font-size: 26px; }
 }
 
 @media (max-width: 900px) {
@@ -304,6 +457,12 @@ p  { font-size: 16px; line-height: 1.5; margin: 0 0 var(--sp-2); }
 
   .hero__inner { flex-direction: column; align-items: stretch; gap: var(--sp-4); }
   .hero__img-main, .hero__content { flex: 1 1 auto; width: 100%; }
+
+  .match-center__inner { flex-direction: column; align-items: center; gap: 40px; }
+  .matches { flex-direction: column; gap: var(--sp-4); }
+  .match { flex: 1 1 100%; width: 100%; }
+  .match-center__matches { width: 100%; max-width: 500px; }
+  .table-widget { width: 100%; max-width: 500px; flex: none; }
 }
 
 @media (max-width: 600px) {
@@ -314,10 +473,23 @@ p  { font-size: 16px; line-height: 1.5; margin: 0 0 var(--sp-2); }
 
   .container { padding: 0 var(--sp-2); }
 
-  .hero { padding: var(--sp-4) 0; }
+  .hero, .match-center { padding: var(--sp-4) 0; }
 
   .btn { display: flex; width: 100%; text-align: center; }
 
   .menu { gap: var(--sp-2); }
   .menu a { font-size: 14px; }
+
+  .match__team-logo { max-width: 70px; height: auto; }
+  .match__tournament-logo { height: 32px; width: auto; }
+  .match__info { margin-top: var(--sp-3); padding: var(--sp-2); }
+  .match__tournament-name { font-size: 22px; margin-bottom: 12px; }
+  .match__date, .match__place { font-size: 14px; gap: var(--sp-1); margin-bottom: 6px; }
+  .match__icon--calendar { width: 18px; height: 20px; }
+  .match__icon--location { width: 16px; height: 22px; }
+
+  .promo { margin-top: 40px; padding: 64px 0; }
+  .promo__title { font-size: 28px; }
+  .promo__text { font-size: 16px; }
+  .promo .btn { width: 100%; }
 }
