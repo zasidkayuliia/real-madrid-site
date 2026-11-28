@@ -286,7 +286,7 @@
               <img class="product__img" src="img/shop-1.jpg" alt="Домашня форма 26/27" width="588" height="588" loading="lazy" decoding="async">
             </div>
             <h3 class="card__title product__title">Домашня форма 26/27</h3>
-            <a class="btn btn--accent btn--wide card__footer" href="#tickets">Купити зараз</a>
+            <a class="btn btn--accent btn--wide card__footer" href="#shop-modal">Купити зараз</a>
           </article>
 
           <article class="card product">
@@ -294,7 +294,7 @@
               <img class="product__img" src="img/shop-2.jpg" alt="Виїзна форма 26/27" width="588" height="588" loading="lazy" decoding="async">
             </div>
             <h3 class="card__title product__title">Виїзна форма 26/27</h3>
-            <a class="btn btn--accent btn--wide card__footer" href="#tickets">Купити зараз</a>
+            <a class="btn btn--accent btn--wide card__footer" href="#shop-modal">Купити зараз</a>
           </article>
 
           <article class="card product">
@@ -302,7 +302,7 @@
               <img class="product__img" src="img/shop-3.jpg" alt="Резервна форма 26/27" width="588" height="588" loading="lazy" decoding="async">
             </div>
             <h3 class="card__title product__title">Резервна форма 26/27</h3>
-            <a class="btn btn--accent btn--wide card__footer" href="#tickets">Купити зараз</a>
+            <a class="btn btn--accent btn--wide card__footer" href="#shop-modal">Купити зараз</a>
           </article>
 
           <article class="card product">
@@ -310,7 +310,7 @@
               <img class="product__img" src="img/shop-4.jpg" alt="Сувеніри" width="588" height="588" loading="lazy" decoding="async">
             </div>
             <h3 class="card__title product__title">Сувеніри</h3>
-            <a class="btn btn--accent btn--wide card__footer" href="#tickets">Купити зараз</a>
+            <a class="btn btn--accent btn--wide card__footer" href="#shop-modal">Купити зараз</a>
           </article>
         </div>
 
@@ -521,6 +521,69 @@
             </table>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="tickets" id="shop-modal">
+      <div class="tickets__modal" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+        <a class="tickets__close" href="#close" aria-label="Закрити вікно">×</a>
+
+        <h2 class="tickets__title" id="shop-title">Замовлення товару</h2>
+        <p class="tickets__subtitle">Оберіть товар — ми зв'яжемося для підтвердження замовлення.</p>
+
+        <form class="form" action="https://formspree.io/f/xdegyyjr" method="post">
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Ваші контакти</legend>
+
+            <label class="form__label" for="shop-name">Ім'я</label>
+            <input class="form__field" type="text" id="shop-name" name="name"
+                   placeholder="Олександр" required>
+
+            <label class="form__label" for="shop-phone">Телефон</label>
+            <input class="form__field" type="tel" id="shop-phone" name="phone"
+                   placeholder="+380971234567" pattern="\+?[0-9]{10,13}"
+                   title="Введіть номер у форматі +380971234567" required>
+
+            <label class="form__label" for="shop-email">Пошта</label>
+            <input class="form__field" type="email" id="shop-email" name="email"
+                   placeholder="name@example.com" required>
+          </fieldset>
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Деталі замовлення</legend>
+
+            <label class="form__label" for="product-select">Товар</label>
+            <select class="form__field" id="product-select" name="product">
+              <option value="">Оберіть товар</option>
+              <option value="home-kit">Домашня форма 26/27</option>
+              <option value="away-kit">Виїзна форма 26/27</option>
+              <option value="third-kit">Резервна форма 26/27</option>
+              <option value="souvenirs">Сувеніри</option>
+            </select>
+
+            <label class="form__label" for="size">Розмір (для форми)</label>
+            <select class="form__field" id="size" name="size">
+              <option value="">—</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+              <option value="XXL">XXL</option>
+            </select>
+
+            <label class="form__label" for="shop-note">Коментар</label>
+            <textarea class="form__field" id="shop-note" name="note" rows="4" maxlength="500"></textarea>
+
+            <div class="form__choice">
+              <input type="checkbox" id="shop-agree" name="agree" required>
+              <label class="form__label form__choice-label" for="shop-agree">Погоджуюсь на обробку персональних даних</label>
+            </div>
+          </fieldset>
+
+          <button class="btn btn--accent form__submit" type="submit">Замовити</button>
+
+        </form>
       </div>
     </section>
 
